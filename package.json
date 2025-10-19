@@ -1,0 +1,24 @@
+{
+  "name": "zoho-download-action",
+  "version": "1.0.0",
+  "description": "GitHub Action to download files from Zoho WorkDrive",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "format": "prettier --write 'src/**/*.ts'"
+  },
+  "keywords": [
+    "github",
+    "action",
+    "zoho",
+    "workdrive",
+    "download"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "prettier": "^3.2.5",
+    "typescript": "^5.4.5"
+  }
+}

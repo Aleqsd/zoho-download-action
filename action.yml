@@ -1,0 +1,67 @@
+name: 'Zoho WorkDrive Download'
+description: 'Download files from Zoho WorkDrive into your workflow.'
+author: 'Aleqsd-inspired'
+branding:
+  icon: 'download'
+  color: 'blue'
+runs:
+  using: 'node20'
+  main: 'dist/main.js'
+inputs:
+  client_id:
+    description: 'Zoho OAuth client identifier'
+    required: true
+  client_secret:
+    description: 'Zoho OAuth client secret'
+    required: true
+  refresh_token:
+    description: 'Zoho OAuth refresh token'
+    required: true
+  resource_id:
+    description: 'WorkDrive resource ID of the file or folder to download'
+    required: false
+  download_url:
+    description: 'Direct WorkDrive download URL (alternative to resource_id)'
+    required: false
+  destination:
+    description: 'Destination directory or file path where the download should be stored'
+    required: false
+    default: 'zoho-downloads'
+  region:
+    description: 'Zoho account region (com, eu, in, com.cn, com.au, jp)'
+    required: false
+    default: 'com'
+  organization_id:
+    description: 'Optional WorkDrive organization identifier'
+    required: false
+  workspace_id:
+    description: 'Optional WorkDrive workspace identifier'
+    required: false
+  version_id:
+    description: 'Specific file version identifier to download'
+    required: false
+  timeout_ms:
+    description: 'Request timeout in milliseconds'
+    required: false
+    default: '120000'
+  retries:
+    description: 'Number of retries when the download fails with transient errors'
+    required: false
+    default: '2'
+  overwrite:
+    description: 'Overwrite the destination file if it already exists'
+    required: false
+    default: 'false'
+  follow_folder_structure:
+    description: 'Preserve folder structure as provided by WorkDrive when saving files'
+    required: false
+    default: 'true'
+outputs:
+  file_name:
+    description: 'Name of the downloaded file'
+  file_path:
+    description: 'Absolute path to the downloaded file on the runner'
+  content_type:
+    description: 'Content type returned by Zoho WorkDrive'
+  file_size:
+    description: 'Size of the downloaded file in bytes if available'
